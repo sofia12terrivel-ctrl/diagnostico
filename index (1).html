@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostico Financeiro Gratuito - Sofia Terrivel</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#F7F5F0;color:#1a1a1a;min-height:100vh;padding:2rem 1rem 4rem}
+.page-wrap{max-width:640px;margin:0 auto}
+header{text-align:center;padding:3rem 0 2.5rem;border-bottom:1px solid #E0DDD6;margin-bottom:2.5rem}
+.badge{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7C7B75;background:#EDEAE3;padding:5px 14px;border-radius:20px;margin-bottom:1.25rem}
+h1{font-family:'DM Serif Display',serif;font-size:clamp(28px,5vw,38px);font-weight:400;color:#111;line-height:1.2;margin-bottom:1rem}
+.header-sub{font-size:15px;color:#6B6B65;line-height:1.6;max-width:480px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:2rem;margin-bottom:1.25rem;border:1px solid #E8E5DE}
+.card-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9E9C96;margin-bottom:1.5rem}
+.field-group{margin-bottom:1.5rem}
+.field-label{font-size:14px;color:#444;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.field-pct{font-size:12px;color:#9E9C96}
+.euro-input-wrap{display:flex;align-items:center;border:1.5px solid #E0DDD6;border-radius:10px;background:#FAFAF8;overflow:hidden;transition:border-color .15s}
+.euro-input-wrap:focus-within{border-color:#2C5F4A;background:#fff}
+.euro-badge{padding:0 14px;font-size:14px;color:#9E9C96;background:#F0EDE6;border-right:1px solid #E0DDD6;height:46px;display:flex;align-items:center;flex-shrink:0;font-weight:500}
+.euro-input{flex:1;border:none;background:transparent;padding:0 14px;font-size:15px;color:#1a1a1a;height:46px;outline:none;font-family:'DM Sans',sans-serif;width:100%}
+.euro-input::placeholder{color:#C0BDB6}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:#E0DDD6;border-radius:2px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#2C5F4A;cursor:pointer;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.cres-wrap{display:flex;align-items:center;gap:14px}
+.cres-wrap input[type=range]{flex:1}
+.cres-val{font-size:15px;font-weight:500;color:#1a1a1a;min-width:48px;text-align:right}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem}
+.metric-card{background:#F7F5F0;border-radius:12px;padding:1rem 1.1rem;border:1px solid #E8E5DE}
+.metric-label{font-size:11px;color:#9E9C96;margin-bottom:6px;line-height:1.4}
+.metric-value{font-size:22px;font-weight:500;color:#1a1a1a}
+.metric-value.good{color:#1D6B50}
+.metric-value.warn{color:#8A5A00}
+.metric-value.bad{color:#B53030}
+.score-bar-wrap{margin-bottom:1.5rem}
+.score-bar-bg{height:8px;border-radius:4px;background:#E8E5DE;overflow:hidden;margin-bottom:6px}
+.score-bar-fill{height:100%;border-radius:4px;transition:width .5s ease}
+.score-label{display:flex;justify-content:space-between;font-size:11px;color:#B0AEA8}
+.diag-box{background:#fff;border-radius:16px;padding:2rem;border:1px solid #E8E5DE;margin-bottom:1.25rem}
+.diag-title-row{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9E9C96;margin-bottom:1.25rem}
+.item-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.dot.green{background:#1D9E75}
+.dot.amber{background:#C98A00}
+.dot.red{background:#D94040}
+.item-text{font-size:14px;color:#333;line-height:1.6}
+.cta-box{background:#2C5F4A;border-radius:16px;padding:2rem;text-align:center}
+.cta-box h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:#fff;margin-bottom:.5rem}
+.cta-box p{font-size:14px;color:#A8C9BC;margin-bottom:1.5rem;line-height:1.6}
+.cta-btn{display:inline-block;background:#fff;color:#2C5F4A;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:13px 28px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;transition:opacity .15s}
+.cta-btn:hover{opacity:.9}
+.cta-contact{margin-top:1rem;font-size:13px;color:#7DAF9C}
+footer{text-align:center;padding-top:2rem;font-size:12px;color:#B0AEA8}
+@media(max-width:480px){.results-grid{grid-template-columns:1fr}.card{padding:1.5rem}.cta-box{padding:1.5rem}}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+<header>
+<div class="badge">Ferramenta gratuita</div>
+<h1>Sabe quanto lucra por cada 100 euros que fatura?</h1>
+<p class="header-sub">Insira 3 valores da sua empresa e receba um diagnostico imediato - sem registos, sem compromissos.</p>
+</header>
+<div class="card">
+<p class="card-title">Dados da empresa</p>
+<div class="field-group">
+<div class="field-label">Faturacao anual <span class="field-pct" id="pct-fat"></span></div>
+<div class="euro-input-wrap"><span class="euro-badge">EUR</span><input class="euro-input" id="fat" type="number" min="0" step="1000" value="500000" placeholder="ex: 500000"></div>
+</div>
+<div class="field-group">
+<div class="field-label">Custos com pessoal <span class="field-pct" id="pct-pess"></span></div>
+<div class="euro-input-wrap"><span class="euro-badge">EUR</span><input class="euro-input" id="pess" type="number" min="0" step="1000" value="150000" placeholder="ex: 150000"></div>
+</div>
+<div class="field-group">
+<div class="field-label">Outros custos operacionais <span class="field-pct" id="pct-op"></span></div>
+<div class="euro-input-wrap"><span class="euro-badge">EUR</span><input class="euro-input" id="op" type="number" min="0" step="1000" value="125000" placeholder="ex: 125000"></div>
+</div>
+<div class="field-group">
+<div class="field-label">Crescimento esperado este ano</div>
+<div class="cres-wrap"><input type="range" id="cres" min="-20" max="50" step="1" value="10"><span class="cres-val" id="cres-val">+10%</span></div>
+</div>
+</div>
+<div class="card">
+<p class="card-title">Resultados</p>
+<div class="results-grid">
+<div class="metric-card"><p class="metric-label">Lucro por cada 100 euros faturados</p><p class="metric-value good" id="m-ebitda">45</p></div>
+<div class="metric-card"><p class="metric-label">Lucro anual estimado</p><p class="metric-value good" id="m-result">225 000 EUR</p></div>
+<div class="metric-card"><p class="metric-label">Custo por euro faturado</p><p class="metric-value" id="m-custo">0.55 EUR</p></div>
+<div class="metric-card"><p class="metric-label">Saude financeira</p><p class="metric-value good" id="m-score">Forte</p></div>
+</div>
+<div class="score-bar-wrap">
+<div class="score-bar-bg"><div class="score-bar-fill" id="bar-fill" style="width:75%;background:#1D9E75"></div></div>
+<div class="score-label"><span>Critico</span><span>Fraco</span><span>Razoavel</span><span>Forte</span><span>Excelente</span></div>
+</div>
+</div>
+<div class="diag-box">
+<p class="diag-title-row">Diagnostico</p>
+<div id="diagnostico"></div>
+</div>
+<div class="cta-box">
+<h2>Quer melhorar estes numeros?</h2>
+<p>Posso analisar a situacao real da sua empresa e identificar oportunidades concretas para aumentar o lucro.</p>
+<a class="cta-btn" href="mailto:sofia12terrivel@gmail.com">Falar com a Sofia</a>
+<p class="cta-contact">Ou ligue: +351 965 315 082 - Sem compromisso</p>
+</div>
+<footer>Sofia Terrivel - Analise Financeira - 2025</footer>
+</div>
+<script>
+function fmt(n){return Math.round(n).toLocaleString('pt-PT')}
+function calc(){
+var fat=parseFloat(document.getElementById('fat').value)||0;
+var pess=parseFloat(document.getElementById('pess').value)||0;
+var op=parseFloat(document.getElementById('op').value)||0;
+var cres=parseInt(document.getElementById('cres').value)||0;
+document.getElementById('cres-val').textContent=(cres>=0?'+':'')+cres+'%';
+var pessPct=fat>0?(pess/fat*100):0;
+var opPct=fat>0?(op/fat*100):0;
+var totalCost=pess+op;
+var lucro=fat-totalCost;
+var lucropct=fat>0?(lucro/fat*100):0;
+var lucro100=Math.round(lucropct);
+var custo=fat>0?(totalCost/fat).toFixed(2):'0.00';
+document.getElementById('pct-pess').textContent=fat>0?'('+Math.round(pessPct)+'% faturacao)':'';
+document.getElementById('pct-op').textContent=fat>0?'('+Math.round(opPct)+'% faturacao)':'';
+var score=0;
+if(lucropct>=30)score=90;
+else if(lucropct>=20)score=70;
+else if(lucropct>=10)score=50;
+else if(lucropct>=0)score=30;
+else score=10;
+if(cres>=15)score=Math.min(100,score+10);
+else if(cres<0)score=Math.max(5,score-15);
+var label,color,bar;
+if(score>=80){label='Excelente';color='good';bar='#1D9E75';}
+else if(score>=60){label='Forte';color='good';bar='#639922';}
+else if(score>=40){label='Razoavel';color='warn';bar='#C98A00';}
+else if(score>=20){label='Fraco';color='bad';bar='#D94040';}
+else{label='Critico';color='bad';bar='#B53030';}
+var eEl=document.getElementById('m-ebitda');
+eEl.textContent=lucro100+' EUR';
+eEl.className='metric-value '+(lucropct>=20?'good':lucropct>=10?'warn':'bad');
+var rEl=document.getElementById('m-result');
+rEl.textContent=(lucro>=0?'':'-')+fmt(Math.abs(lucro))+' EUR';
+rEl.className='metric-value '+(lucro>0?'good':'bad');
+document.getElementById('m-custo').textContent=custo+' EUR';
+var sEl=document.getElementById('m-score');
+sEl.textContent=label;
+sEl.className='metric-value '+color;
+document.getElementById('bar-fill').style.width=score+'%';
+document.getElementById('bar-fill').style.background=bar;
+var items=[];
+if(lucropct>=25)items.push({d:'green',t:'Por cada 100 EUR faturados, a empresa fica com '+lucro100+' EUR de lucro - situacao saudavel e acima da media.'});
+else if(lucropct>=10)items.push({d:'amber',t:'Por cada 100 EUR faturados, a empresa fica com '+lucro100+' EUR de lucro - razoavel, mas com espaco para melhorar. O ideal seria 20 a 30 EUR.'});
+else if(lucropct>=0)items.push({d:'red',t:'Por cada 100 EUR faturados, sobram apenas '+lucro100+' EUR - muito baixo. Qualquer imprevisto pode levar a prejuizo.'});
+else items.push({d:'red',t:'A empresa esta a perder '+fmt(Math.abs(lucro))+' EUR por ano nas operacoes correntes. Acao urgente recomendada.'});
+if(pessPct>40)items.push({d:'red',t:'Pessoal representa '+Math.round(pessPct)+'% da faturacao ('+fmt(pess)+' EUR) - acima do habitual. Vale rever produtividade e estrutura de equipa.'});
+else if(pessPct>30)items.push({d:'amber',t:'Pessoal representa '+Math.round(pessPct)+'% da faturacao ('+fmt(pess)+' EUR) - a monitorizar conforme o setor.'});
+else items.push({d:'green',t:'Custo com pessoal controlado: '+fmt(pess)+' EUR ('+Math.round(pessPct)+'% da faturacao). Boa eficiencia na equipa.'});
+if(opPct>35)items.push({d:'red',t:'Outros custos representam '+Math.round(opPct)+'% da faturacao ('+fmt(op)+' EUR) - elevados. Rever fornecedores, rendas e servicos externos.'});
+else if(opPct>20)items.push({d:'amber',t:'Outros custos em '+Math.round(opPct)+'% da faturacao. Reduzir 5% representaria uma poupanca de '+fmt(fat*0.05)+' EUR por ano.'});
+else items.push({d:'green',t:'Custos operacionais eficientes: '+fmt(op)+' EUR ('+Math.round(opPct)+'% da faturacao). Boa gestao de despesas.'});
+if(cres<0)items.push({d:'red',t:'Crescimento negativo previsto ('+cres+'%). Importante perceber se e passageiro ou estrutural - e agir sobre a carteira de clientes.'});
+else if(cres<5)items.push({d:'amber',t:'Crescimento de '+cres+'% - abaixo da inflacao. A empresa pode estar a perder poder de compra em termos reais.'});
+else items.push({d:'green',t:'Crescimento de '+cres+'% - positivo. Mantido com custos controlados, cria valor real para os socios.'});
+var html='';
+for(var i=0;i<items.length;i++){html+='<div class="item-row"><div class="dot '+items[i].d+'"></div><div class="item-text">'+items[i].t+'</div></div>';}
+document.getElementById('diagnostico').innerHTML=html;
+}
+document.getElementById('fat').addEventListener('input',calc);
+document.getElementById('pess').addEventListener('input',calc);
+document.getElementById('op').addEventListener('input',calc);
+document.getElementById('cres').addEventListener('input',calc);
+calc();
+</script>
+</body>
+</html>
