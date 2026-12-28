@@ -2,6 +2,12 @@
 
 A public, browser-based prototype by **Sofia Terrivel** for exploring the effect of revenue, staffing costs, operating expenses and projected growth on a business's estimated profitability.
 
+## Portugal · France
+
+**PT** — Sou a Sofia Terrivel, consultora financeira para PME em Portugal e França. Esta ferramenta estima a margem. Para perceber se os recebimentos chegam a tempo de pagar as despesas, consulta o [exemplo de previsão de tesouraria](https://sofiaterrivel.com/recursos/previsao-tesouraria-pme/) ou conhece o meu trabalho em [gestão financeira](https://sofiaterrivel.com/gestao-financeira/).
+
+**FR** — Je suis Sofia Terrivel, consultante financière indépendante auprès des PME en France et au Portugal. Ce simulateur estime la marge. Pour vérifier si les encaissements couvrent les échéances, consultez mon [exemple de prévision de trésorerie](https://sofiaterrivel.com/fr/ressources/prevision-tresorerie-pme/) et mes [services de gestion financière](https://sofiaterrivel.com/fr/gestion-financiere/).
+
 ## What it does
 
 - Accepts illustrative financial assumptions and calculates estimated operating results.
